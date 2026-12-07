@@ -3,10 +3,10 @@
 -- Write a query that calculates the total viewership for laptops and mobile devices where mobile is defined as the sum of tablet and phone viewership. 
 -- Output the total viewership for laptops as laptop_reviews and the total viewership for mobile devices as mobile_views.
 
-Column Name	Type
-user_id	integer
-device_type	string ('laptop', 'tablet', 'phone')
-view_time	timestamp
+-- Column Name	Type
+-- user_id	integer
+-- device_type	string ('laptop', 'tablet', 'phone')
+-- view_time	timestamp
 
 SELECT
   SUM(CASE WHEN device_type = 'laptop' THEN 1 ELSE 0 END) AS laptop_reviews,

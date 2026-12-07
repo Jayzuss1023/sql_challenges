@@ -1,6 +1,10 @@
--- Given a table of Facebook posts, for each user who posted at least twice in 2021, 
--- write a query to find the number of days between each user’s first post of the year and last post of the year in the year 2021. 
--- Output the user and number of the days between each user's first and last post.
+-- Assume you're given a table containing job postings from various companies on the LinkedIn platform. 
+-- Write a query to retrieve the count of companies that have posted duplicate job listings.
+
+-- Definition:
+
+-- Duplicate job listings are defined as two job listings within the same company that share identical titles and descriptions.
+
 
 -- posts Table:
 -- Column Name	Type
@@ -9,10 +13,11 @@
 -- post_content	text
 -- post_date	timestamp
 
-SELECT
-  user_id,
-  EXTRACT(DAY FROM(MAX(post_date) - MIN(post_date))) AS days_between
-FROM posts
-WHERE post_date BETWEEN '01-01-2021' AND '12-31-2021'
-GROUP BY user_id
-HAVING COUNT(post_date) > 1;
+WITH duplicate_companies AS (
+  SELECT company_id, title, description, COUNT(*)
+  from job_listings
+  GROUP BY company_id, title, description
+  HAVING COUNT(*) > 1
+)
+
+select COUNT(*) from duplicate_companies

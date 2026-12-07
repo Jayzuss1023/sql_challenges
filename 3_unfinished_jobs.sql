@@ -7,11 +7,11 @@
 -- An unfinished part is one that lacks a finish_date.
 -- This question is straightforward, so let's approach it with simplicity in both thinking and solution.
 
-parts_assembly Table
-Column Name	Type
-part	string
-finish_date	datetime
-assembly_step	integer
+-- parts_assembly Table
+-- Column Name	Type
+-- part	string
+-- finish_date	datetime
+-- assembly_step	integer
 
 
 SELECT part, assembly_step FROM parts_assembly

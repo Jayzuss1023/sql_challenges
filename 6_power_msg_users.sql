@@ -1,16 +1,21 @@
--- Assume you're given the table on user viewership categorised by device type where the three types are laptop, tablet, and phone.
+-- Write a query to identify the top 2 Power Users who sent the highest number of messages on Microsoft Teams in August 2022. 
+-- Display the IDs of these 2 users along with the total number of messages they sent. Output the results in descending order based on the count of the messages.
 
--- Write a query that calculates the total viewership for laptops and mobile devices where mobile is defined as the sum of tablet and phone viewership. 
--- Output the total viewership for laptops as laptop_reviews and the total viewership for mobile devices as mobile_views.
-
--- viewership Table
+-- messages Table:
 -- Column Name	Type
--- user_id	integer
--- device_type	string ('laptop', 'tablet', 'phone')
--- view_time	timestamp
+-- message_id	integer
+-- sender_id	integer
+-- receiver_id	integer
+-- content	varchar
+-- sent_date	datetime
 
 
 SELECT
-  SUM(CASE WHEN device_type = 'laptop' THEN 1 ELSE 0 END) AS laptop_reviews,
-  SUM(CASE WHEN device_type IN ('phone', 'tablet') THEN 1 ELSE 0 END) AS mobile_views
-FROM viewership;
+  sender_id,
+  SUM(CASE WHEN message_id IS NOT NULL THEN 1 ELSE 0 END) AS message_count
+FROM messages
+WHERE EXTRACT(MONTH FROM sent_date) = '8'
+  AND EXTRACT(YEAR FROM sent_date) = '2022' 
+GROUP BY sender_id
+ORDER BY message_count DESC
+LIMIT 2;

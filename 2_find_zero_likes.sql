@@ -2,17 +2,17 @@
 -- Write a query to return the IDs of the Facebook pages that have zero likes. 
 -- The output should be sorted in ascending order based on the page IDs.
 
-pages Table:
-Column Name	Type
-page_id	integer
-page_name	varchar
+-- pages Table:
+-- Column Name	Type
+-- page_id	integer
+-- page_name	varchar
 
 
-page_likes Table:
-Column Name	Type
-user_id	integer
-page_id	integer
-liked_date	datetime
+-- page_likes Table:
+-- Column Name	Type
+-- user_id	integer
+-- page_id	integer
+-- liked_date	datetime
 
 
 SELECT pg.page_id from pages pg
