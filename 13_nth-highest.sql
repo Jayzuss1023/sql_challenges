@@ -1,5 +1,5 @@
 
--- 2. Highest / nth-highest salary by department
+-- Highest / nth-highest salary by department
 -- FOR 1 TABLE ALONE
 -- DENSE_RANK()
 WITH ranking AS (

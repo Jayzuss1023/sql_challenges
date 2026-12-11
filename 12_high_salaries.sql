@@ -1,4 +1,4 @@
--- 3. Employees earning above their department average
+-- Employees earning above their department average
 
 -- SUPPOSE YOU HAVE TWO TABLES (EMPLOYEE, DEPARTMENT)
 -- USE CTE WITH OVER

@@ -1,5 +1,5 @@
 
--- 1. Salary totals and averages by department
+-- Salary totals and averages by department
 
 -- WITH 1 TABLE
 -- Solution 1: Group by
